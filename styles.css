@@ -27,6 +27,10 @@ html {
 body {
   margin: 0;
   background: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(255, 104, 77, 0.075), transparent 25rem),
+    radial-gradient(ellipse at 92% 43%, rgba(49, 88, 237, 0.06), transparent 32rem),
+    repeating-linear-gradient(135deg, rgba(23, 26, 40, 0.018) 0 1px, transparent 1px 9px);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -51,18 +55,30 @@ a:focus-visible {
 }
 
 .wordmark {
+  align-items: center;
   color: var(--ink);
+  display: inline-flex;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-decoration: none;
 }
 
-.wordmark-star {
-  color: var(--coral);
-  font-size: 1.15rem;
-  margin-right: 0.4rem;
-  vertical-align: -0.08em;
+.wordmark-mark {
+  align-items: center;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  height: 24px;
+  justify-content: center;
+  letter-spacing: -0.08em;
+  margin-right: 11px;
+  transform: rotate(-5deg);
+  width: 27px;
 }
 
 .site-nav {
@@ -107,15 +123,18 @@ a:focus-visible {
 }
 
 .hero-glow {
-  background-image: radial-gradient(rgba(255, 220, 81, 0.55) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-  height: 360px;
-  opacity: 0.55;
+  background:
+    radial-gradient(circle at 50% 50%, var(--yellow) 0 2.2%, var(--ink) 2.5% 4.2%, transparent 4.5%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 28px, rgba(255, 220, 81, 0.4) 29px 31px, transparent 32px 48px);
+  border: 1px solid rgba(255, 220, 81, 0.3);
+  border-radius: 50%;
+  height: 720px;
+  opacity: 0.44;
   pointer-events: none;
   position: absolute;
-  right: -40px;
-  top: 0;
-  width: 280px;
+  right: -180px;
+  top: -60px;
+  width: 720px;
 }
 
 .hero-copy,
@@ -145,7 +164,8 @@ a:focus-visible {
 }
 
 .sparkle {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 h1,
@@ -286,24 +306,6 @@ h1 span {
   width: 99px;
 }
 
-.hero-star {
-  color: var(--yellow);
-  position: absolute;
-}
-
-.hero-star-one {
-  font-size: 2.4rem;
-  left: 6%;
-  top: 31%;
-}
-
-.hero-star-two {
-  color: var(--coral);
-  font-size: 3.7rem;
-  right: 4%;
-  top: 17%;
-}
-
 .intro-strip {
   align-items: center;
   background: var(--yellow);
@@ -324,8 +326,9 @@ h1 span {
 
 .intro-strip i {
   color: var(--blue);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-style: normal;
+  font-weight: 700;
 }
 
 .section-wrap {
@@ -582,13 +585,19 @@ h2 em {
   background: var(--yellow);
 }
 
-.closing-star {
-  color: var(--yellow);
-  font-size: 2.5rem;
+.closing-record {
+  background:
+    radial-gradient(circle, var(--yellow) 0 8%, var(--ink) 8.5% 14%, transparent 14.5%),
+    repeating-radial-gradient(circle, #324bd6 0 2px, #263bb5 3px 4px);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 var(--ink);
+  height: 67px;
   position: absolute;
   right: 20%;
   top: 28%;
-  transform: rotate(15deg);
+  transform: rotate(-12deg);
+  width: 67px;
 }
 
 .site-footer {
@@ -606,8 +615,8 @@ h2 em {
   font-size: 0.66rem;
 }
 
-.site-footer .wordmark-star {
-  color: var(--yellow);
+.site-footer .wordmark-mark {
+  background: var(--yellow);
 }
 
 .site-footer p {
@@ -684,14 +693,12 @@ h2 em {
     width: 82px;
   }
 
-  .hero-star-one {
-    left: 5%;
-    top: 43%;
-  }
-
-  .hero-star-two {
-    right: 5%;
-    top: 47%;
+  .hero-glow {
+    height: 550px;
+    opacity: 0.2;
+    right: -420px;
+    top: 28%;
+    width: 550px;
   }
 
   .intro-strip {
@@ -783,7 +790,7 @@ h2 em {
     padding-top: 75px;
   }
 
-  .closing-star {
+  .closing-record {
     right: 12%;
     top: 18%;
   }
